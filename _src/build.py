@@ -18,6 +18,11 @@ ARR=f'<span class="arr">{I["arr"]}{I["arr"]}</span>'
 def fr(a,b): return f'<span class="fr"><i>{a}</i><i>{b}</i></span>'
 exec(open(os.path.join(ROOT,'_src','content.py')).read())
 def esc(s): return html.escape(s,quote=True)
+import subprocess
+def _dur(slug):
+    try: return str(round(float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',os.path.join(ROOT,'videos',slug+'.mp4')]).decode().strip())))
+    except Exception: return '40'
+for _p in POSTS: _p['dur']=_dur(_p['slug'])
 def make(depth):
     R='../'*depth
     def L(p=''):
@@ -44,7 +49,7 @@ def shell(title,desc,body,active,depth,og=None,extra_head=''):
 <div class="menu" id="menu">{mn}<div class="soc"><a href="{IG}" aria-label="Instagram" target="_blank" rel="noopener">{I['ig']}</a><a href="{YT}" aria-label="YouTube" target="_blank" rel="noopener">{I['yt']}</a></div></div></header>
 <main>{body}</main>
 <footer class="ft"><div class="wrap"><div class="cols">
-<div><a class="brand" href="{L()}"><span class="bd">{I['mark']}</span>Mindmatics</a><p style="color:var(--soft);font-size:14.5px;margin:14px 0 0;max-width:290px">One maths sum at a time, for CAT, SNAP, XAT, GMAT, MAT and aptitude exams.</p></div>
+<div><a class="brand" href="{L()}"><span class="bd">{I['mark']}</span>Mindmatics</a><p style="color:#e8dcc0;font-size:14.5px;margin:14px 0 0;max-width:290px">One maths sum at a time, for CAT, SNAP, XAT, GMAT, MAT and aptitude exams.</p></div>
 <div><h4>Pages</h4>{''.join(f'<a class="l" href="{L(p)}">{n}</a>' for n,p,k in NAV)}</div>
 <div><h4>Follow</h4><a class="l" href="{IG}" target="_blank" rel="noopener">Instagram · @the.mindmatics</a><a class="l" href="{YT}" target="_blank" rel="noopener">YouTube · @the.mindmatics</a></div>
 <div><h4>Contact</h4><a class="l" href="mailto:{EMAIL}">{EMAIL}</a><div class="soc" style="margin-top:12px"><a href="{IG}" aria-label="Instagram" target="_blank" rel="noopener">{I['ig']}</a><a href="{YT}" aria-label="YouTube" target="_blank" rel="noopener">{I['yt']}</a><a href="mailto:{EMAIL}" aria-label="Email">{I['mail']}</a></div></div>
@@ -57,11 +62,9 @@ def res_card(r,L,R):
     return f'''<a class="card res rv t-{r['t']}" href="{L('resources/')}"><span class="stripe"></span><img src="{R}{r['img']}" alt="{esc(r['name'])} cover" loading="lazy"><div class="rb"><h3>{r['name']}</h3><p>{r['short']}</p><div class="tags"><span class="pill">FREE PDF</span><span class="pill nv">{r['pages']}</span></div><span class="go">Get it free {ARR}</span></div></a>'''
 def post_card(p,L,R):
     t=TOPICS[p['t']]
-    return f'''<a class="card sc rv t-{p['t']}" data-t="{p['t']}" href="{L('solved/'+p['slug']+'/')}"><div class="th"><img src="{R}posters/{p['slug']}.jpg" alt="{esc(p['title'])}" loading="lazy"><span class="pill">{t['label']}</span><span class="play">{I['play']}</span></div><div class="bd2"><h3>{p['title']}</h3><div class="meta"><span>{p['level']} · {p['topic']}</span><span>{p['read']} min read</span></div></div></a>'''
+    return f'''<a class="card sc rv t-{p['t']}" data-t="{p['t']}" href="{L('solved/'+p['slug']+'/')}"><div class="th"><img src="{R}posters/{p['slug']}.jpg" alt="{esc(p['title'])}" loading="lazy"><span class="play">{I['play']}</span></div><div class="bd2"><span class="pill" style="margin-bottom:10px">{t['label']}</span><h3>{p['title']}</h3><div class="meta"><span>{p['level']} · {p['topic']}</span><span>{p['read']} min read</span></div></div></a>'''
 def chips(posts,target):
-    ks=[];
-    for p in posts:
-        if p['t'] not in ks: ks.append(p['t'])
+    present={p['t'] for p in posts};ks=[k for k in ['quant','di','lr','trick'] if k in present]
     c='<button class="chip on" data-k="all">All</button>'+''.join(f'<button class="chip" data-k="{k}">{TOPICS[k]["label"]}</button>' for k in ks)
     return f'<div class="chips" data-filter="{target}">{c}</div>'
 # ---------- pages
@@ -76,8 +79,8 @@ def home():
 <div class="fan rv">{covers}</div></section>
 <section class="sec" id="resources"><div class="sec-h rv"><div><div class="eyebrow">Start here</div><h2 style="margin-top:8px">Free resources</h2><p>Three PDFs, free to download. No sign-up.</p></div><a class="link" href="{L('resources/')}">See all {ARR}</a></div>
 <div class="grid g3">{''.join(res_card(r,L,R) for r in RES)}</div></section>
-<section class="sec" id="solved"><div class="sec-h rv"><div><div class="eyebrow">Solved</div><h2 style="margin-top:8px">Latest sums, solved step by step</h2><p>Every video comes with the full written solution, formulas and the trap to avoid.</p></div><a class="link" href="{L('solved/')}">All solved {ARR}</a></div>
-<div class="rv">{chips(POSTS,'#hg')}</div><div class="grid g3 sg" id="hg">{''.join(post_card(p,L,R) for p in POSTS)}</div></section>
+<section class="sec" id="solved"><div class="sec-h rv"><div><div class="eyebrow">Solved</div><h2 style="margin-top:8px">Latest sums, solved step by step</h2><p>{len(POSTS)} videos and counting. Every video comes with the full written solution, formulas and the trap to avoid.</p></div><a class="link" href="{L('solved/')}">All solved {ARR}</a></div>
+<div class="grid g3 sg" id="hg">{''.join(post_card(p,L,R) for p in POSTS[:6])}</div></section>
 <section class="strip rv"><div><h2>New sum every day</h2><p>Follow along on Instagram and YouTube, then come here for the written solution and the free PDFs.</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="{IG}" target="_blank" rel="noopener">{I['ig'].replace('<svg','<svg width=20 height=20')} Instagram</a><a class="btn ghost" href="{YT}" target="_blank" rel="noopener">{I['yt'].replace('<svg','<svg width=20 height=20')} YouTube</a></div></section></div>'''
     write('index.html',shell('Mindmatics · One maths sum at a time','Free formula sheets, starter packs and a new solved maths sum every day for CAT, SNAP, XAT, GMAT, MAT and aptitude exams.',body,'',0))
 def resources():
@@ -86,7 +89,7 @@ def resources():
     for r in RES:
         rows+=f'''<article class="rrow rv t-{r['t']}"><img class="cv" src="{R}{r['img']}" alt="{esc(r['name'])} cover" data-prev data-img="{R}{r['img']}" data-name="{esc(r['name'])}" data-href="{r['url']}"><div><span class="pill">FREE PDF · {r['pages']}</span><h2 style="margin-top:12px">{r['name']}</h2><p style="margin:8px 0 0;color:#3b4678">{r['short']}</p><ul>{''.join(f'<li>{x}</li>' for x in r['inside'])}</ul><p class="kw">Also: comment <b>{r['kw']}</b> on any {r['kwv']} video and we reply with the link.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn ac" href="{r['url']}" target="_blank" rel="noopener">Get it free {ARR}</a><a class="btn" style="--bgc:transparent;--fg:var(--navy);border-color:rgba(31,42,91,.3)" href="#" data-prev data-img="{R}{r['img']}" data-name="{esc(r['name'])}" data-href="{r['url']}">Preview</a></div></div></article>'''
     body=f'''<div class="wrap"><div class="ph"><div class="eyebrow">Resources</div><h1>Free PDFs for aptitude exams</h1><p>Made to be used, not just saved. Download, print, or keep on your phone.</p></div><div style="margin-top:30px">{rows}</div>
-<div class="card rv" style="padding:22px;--ac:#8f7bd8;background:transparent;border:2px dashed rgba(240,219,187,.35);color:var(--sand);box-shadow:none"><b>More coming soon</b><p style="margin:6px 0 0;color:var(--soft);font-size:14.5px">Speed Maths Tricks and a 30-day study plan are next. Follow @the.mindmatics to hear first.</p></div></div>
+<div class="card rv dashed" style="padding:22px;--ac:#8f7bd8;background:transparent;box-shadow:none"><b>More coming soon</b><p style="margin:6px 0 0;font-size:14.5px">Speed Maths Tricks and a 30-day study plan are next. Follow @the.mindmatics to hear first.</p></div></div>
 <div class="lb" role="dialog" aria-modal="true" aria-label="Preview"><div class="box"><img src="" alt=""><div class="nm" style="font-weight:800;margin-bottom:14px"></div><a class="btn ac" href="#" target="_blank" rel="noopener">Get it free {ARR}</a><button class="x">Close</button></div></div>'''
     write('resources/index.html',shell('Free resources · Mindmatics','Free Quant Formula Sheet, Data Interpretation Starter and Logical Reasoning Starter PDFs for CAT, SNAP, XAT, GMAT and MAT.',body,'res',1))
 def solved_list():
@@ -108,12 +111,12 @@ def solved_page(i,p):
     if nxt: pn+=f'<a href="{L("solved/"+nxt["slug"]+"/")}" style="text-align:right"><small>Next →</small><b>{nxt["title"]}</b></a>'
     body=f'''<div class="wrap"><div class="crumb"><a href="{L()}">Home</a>›<a href="{L('solved/')}">Solved</a>›<span>{t['label']}</span></div>
 <article class="sp t-{p['t']}"><div class="head"><div class="tagrow"><span class="pill">{t['label']}</span><span class="pill nv">{p['level']}</span><span class="pill line" style="color:var(--sand)">{p['topic']}</span><span class="pill line" style="color:var(--sand)">{p['read']} min read</span></div><h1>{p['title']}</h1></div>
-<div class="vid"><div class="vframe"><video controls playsinline preload="metadata" poster="{R}posters/{p['slug']}.jpg"><source src="{R}videos/{p['slug']}.mp4" type="video/mp4"></video></div><div class="vcap">{p['vcap']}</div></div>
+<div class="vid"><div class="vframe"><video controls playsinline preload="metadata" poster="{R}posters/{p['slug']}.jpg"><source src="{R}videos/{p['slug']}.mp4" type="video/mp4"></video></div><div class="vcap">{p['dur']} seconds. Watch first, or read the full solution.</div></div>
 <div class="paper-col"><div class="paper">
 <section class="blk"><h2>The question</h2><div class="q">{p['q']}<small>{p['qnote']}</small></div>
 <div class="try"><button class="btn ac tbtn" data-reveal="ans1" data-show="Try it first, then tap to check" data-hide="Hide the answer" aria-expanded="false"><span class="lab">Try it first, then tap to check</span></button>
 <div class="reveal" id="ans1"><div><div class="ans mask"><b>THE ANSWER</b><div class="big">{p['ans']}</div></div></div></div></div></section>
-<section class="blk"><h2>The common trap</h2><div class="trap"><b>Most people say {p['wrong']}.</b> {p['trap']}</div></section>
+<section class="blk"><h2>{p['traph']}</h2><div class="trap{'' if p['wrong'] else ' why'}">{('<b>Most people say '+p['wrong']+'.</b> ') if p['wrong'] else ''}{p['trap']}</div></section>
 <section class="blk"><h2>Solution, step by step</h2>{steps}</section>
 <section class="blk"><div class="final"><span class="ic">{I['chk']}</span><div><b>{p['ans']}</b><span>{p['final']}</span></div></div></section>
 <section class="blk"><h2>Now you try</h2><div class="next"><div class="q">{p['next']}</div>
