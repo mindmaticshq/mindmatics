@@ -38,3 +38,8 @@ const lb=$('.lb');if(lb){const img=$('img',lb),go=$('a.btn',lb),nm=$('.nm',lb);c
  $$('[data-prev]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();img.src=el.dataset.img;nm.textContent=el.dataset.name;go.href=el.dataset.href;lb.classList.add('open');document.body.style.overflow='hidden'}));
  lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('x'))close()});addEventListener('keydown',e=>{if(e.key==='Escape')close()})}
 })();
+// video drawer
+(function(){const d=document.getElementById('vd'),t=document.querySelector('.vtab');if(!d||!t)return;const v=d.querySelector('video');
+const set=o=>{d.classList.toggle('open',o);d.setAttribute('aria-hidden',!o);t.setAttribute('aria-expanded',o);document.body.classList.toggle('vopen',o);if(!o&&v)v.pause()};
+t.addEventListener('click',()=>set(true));d.querySelector('.vscrim').addEventListener('click',()=>set(false));d.querySelector('.vx').addEventListener('click',()=>set(false));
+addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})})();

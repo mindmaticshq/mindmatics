@@ -94,7 +94,7 @@ def resources():
     write('resources/index.html',shell('Free resources · Mindmatics','Free Quant Formula Sheet, Data Interpretation Starter and Logical Reasoning Starter PDFs for CAT, SNAP, XAT, GMAT and MAT.',body,'res',1))
 def solved_list():
     R,L=make(1)
-    body=f'''<div class="wrap"><div class="ph"><div class="eyebrow">Solved</div><h1>Every sum, solved step by step</h1><p>Watch the 40-second video, or read the full written solution with formulas and the trap to avoid.</p></div>
+    body=f'''<div class="wrap"><div class="ph"><div class="eyebrow">Solved</div><h1>Every sum, solved step by step</h1><p>Read the full written solution, with formulas and the trap to avoid. A short video is there if you want one.</p></div>
 <div style="margin-top:28px" class="rv">{chips(POSTS,'#sg')}</div><div class="grid g3 sg" id="sg">{''.join(post_card(p,L,R) for p in POSTS)}</div><p class="empty" hidden style="color:var(--soft)">Nothing here yet.</p></div>'''
     write('solved/index.html',shell('Solved · Mindmatics','Maths, data interpretation and logical reasoning sums solved step by step, with video, formulas and the common trap.',body,'solved',1))
 def solved_page(i,p):
@@ -111,7 +111,8 @@ def solved_page(i,p):
     if nxt: pn+=f'<a href="{L("solved/"+nxt["slug"]+"/")}" style="text-align:right"><small>Next →</small><b>{nxt["title"]}</b></a>'
     body=f'''<div class="wrap"><div class="crumb"><a href="{L()}">Home</a>›<a href="{L('solved/')}">Solved</a>›<span>{t['label']}</span></div>
 <article class="sp t-{p['t']}"><div class="head"><div class="tagrow"><span class="pill">{t['label']}</span><span class="pill nv">{p['level']}</span><span class="pill line" style="color:var(--sand)">{p['topic']}</span><span class="pill line" style="color:var(--sand)">{p['read']} min read</span></div><h1>{p['title']}</h1></div>
-<div class="vid"><div class="vframe"><video controls playsinline preload="metadata" poster="{R}posters/{p['slug']}.jpg"><source src="{R}videos/{p['slug']}.mp4" type="video/mp4"></video></div><div class="vcap">{p['dur']} seconds. Watch first, or read the full solution.</div></div>
+<button class="vtab" aria-controls="vd" aria-expanded="false"><span class="vi">{I['play']}</span><span class="vt">Watch video</span></button>
+<div class="vdrawer" id="vd" aria-hidden="true"><div class="vscrim"></div><aside class="vpanel" role="dialog" aria-label="Video"><button class="vx" aria-label="Close video">&times;</button><div class="vframe"><video controls playsinline preload="none" poster="{R}posters/{p['slug']}.jpg"><source src="{R}videos/{p['slug']}.mp4" type="video/mp4"></video></div><div class="vcap">{p['dur']} seconds. Same solution as the text.</div></aside></div>
 <div class="paper-col"><div class="paper">
 <section class="blk"><h2>The question</h2><div class="q">{p['q']}<small>{p['qnote']}</small></div>
 <div class="try"><button class="btn ac tbtn" data-reveal="ans1" data-show="Try it first, then tap to check" data-hide="Hide the answer" aria-expanded="false"><span class="lab">Try it first, then tap to check</span></button>
