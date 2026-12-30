@@ -313,6 +313,6 @@ body.vopen .vtab{transform:translate(110%,-50%)}
 .sc .bd2{padding:8px 8px 8px 16px}
 .sc .bd2 .pill{align-self:flex-start;width:fit-content}
 /* cards in the warmer beige, page in the lighter shade */
-.card,.paper,.rrow,.step,.q,.pdfc{--cardbg:#f4e6c8}
-.card,.rrow{background:#f4e6c8}
-.paper{background:#f7ebd0}
+.card,.paper,.rrow,.step,.q,.pdfc{--cardbg:#f8eed6}
+.card,.rrow{background:#f8eed6}
+.paper{background:#f9f1dc}
