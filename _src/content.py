@@ -263,5 +263,26 @@ add('di1','percent-of-total-friendly-totals','di','What percent of the total is 
   S('Divide','75 ÷ 2 = 37.5, so Q4 is 37.5%.'),
   S('Learn the friendly totals','',F('Friendly totals','200: halve, 250: x4 then /10, 400: /4, 500: /5','Total 200 → halve','Total 250 → × 4, then ÷ 10','Total 400 → ÷ 4','Total 500 → ÷ 5'))],
  'Q4 is 37.5% of the total.','The total is 400 and Q4 is 140. What percent is it?','35%','Total 400, so divide by 4: 140 ÷ 4 = 35%.',traph='The key idea',trap='You do not need a calculator for percent of the total. Learn the friendly totals and divide.')
-ORDER=['sum25','sum24','lr5','sum23','di4','sum22','lr4','sum21','sum20','lr3','sum19','sum18','sum17','sum16','sum15','sum14','di3','di2','di1','lr2','lr1','sum13','sum12','sum11','sum10','sum9','sum8','sum7','sum6','sum5','sum4','sum3','sum2','sum1','trick4','trick3','trick2','trick1']
+
+add('sum26','clock-angle-at-3-20','quant','Angle between the clock hands at 3:20?','Medium','Clocks','What is the angle between the hour hand and the minute hand of a clock at 3:20?','','20°',
+ [S('Find the minute hand','The minute hand moves 6° every minute. At 20 minutes it has moved 20 × 6°.',F('Working','20 x 6 = 120 degrees','Minute hand: 20 × 6° = <b>120°</b>')),
+  S('Find the hour hand','The hour hand moves 30° every hour, so 3 o\'clock is 90°. But it also keeps moving: 0.5° every minute, which is 10° more after 20 minutes.',F('Working','3 x 30 + 20 x 0.5 = 100 degrees','Hour hand: 3 × 30° + 20 × ½° = 90° + 10° = <b>100°</b>')),
+  S('Take the difference','',F('Working','120 - 100 = 20','120° − 100° = <b>20°</b>'))],
+ 'The angle between the hands at 3:20 is 20°.','What is the angle between the hands at 6:20?','70°','Minute hand: 20 × 6° = 120°. Hour hand: 6 × 30° + 20 × ½° = 190°. The difference is 190° − 120° = 70°.',
+ wrong='30°',trap='At 3:20 it feels like the hour hand is sitting exactly on the 3, so the gap looks like 30°. But the hour hand has moved on by 10° since 3 o\'clock, which shrinks the gap to 20°.')
+add('di5','weighted-average-two-classes','di','Class averages 60 and 70: what is the combined average?','Easy','Averages','Class A has 20 students with an average of 60 marks. Class B has 30 students with an average of 70 marks. What is the combined average?','','66',
+ [S('Spot the trap','The classes are different sizes, so you cannot just average 60 and 70. Class B has more students, so its average counts for more.'),
+  S('Find the total marks of each class','Total marks = number of students × average.',F('Class A','20 x 60 = 1200','Class A: 20 × 60 = <b>1,200</b>'),F('Class B','30 x 70 = 2100','Class B: 30 × 70 = <b>2,100</b>')),
+  S('Divide by all the students','Add the marks and divide by the 50 students in total.',F('Working','(1200 + 2100) / 50 = 66','Combined average = '+fr('1200 + 2100','50')+' = <b>66</b>')),
+  S('Sanity check','The answer must sit between 60 and 70, and closer to 70 because Class B is bigger. 66 does.')],
+ 'The combined average is 66.','Class A has 10 students with an average of 50. Class B has 40 students with an average of 75. What is the combined average?','70','Total marks: 10 × 50 + 40 × 75 = 500 + 3000 = 3500. Divide by 50 students: 3500 ÷ 50 = 70.',
+ wrong='65',trap='60 and 70 look like they should average to 65. But that only works when both classes are the same size. Class B has 30 students against 20, so it pulls the average closer to 70.')
+add('sum27','numbers-divisible-by-3-or-5','quant','How many numbers from 1 to 100 are divisible by 3 or 5?','Medium','Sets','How many numbers from 1 to 100 are divisible by 3 or by 5?','','47',
+ [S('Count the multiples of 3','Divide 100 by 3 and keep the whole number.',F('Working','100 / 3 = 33','100 ÷ 3 = <b>33</b>')),
+  S('Count the multiples of 5','',F('Working','100 / 5 = 20','100 ÷ 5 = <b>20</b>')),
+  S('Remove the double count','Numbers like 15 and 30 are divisible by both, so they were counted in both lists. Numbers divisible by both 3 and 5 are the multiples of 15.',F('Working','100 / 15 = 6','100 ÷ 15 = <b>6</b>')),
+  S('Use the formula for two sets','Add the two counts and subtract the overlap once.',F('Formula','A or B = A + B - both','n(A ∪ B) = n(A) + n(B) − n(A ∩ B)'),F('Working','33 + 20 - 6 = 47','33 + 20 − 6 = <b>47</b>'))],
+ '47 numbers from 1 to 100 are divisible by 3 or 5.','How many numbers from 1 to 60 are divisible by 4 or 6?','20','Multiples of 4: 15. Multiples of 6: 10. Both means multiples of 12: 5. So 15 + 10 − 5 = 20.',
+ wrong='53',trap='33 + 20 = 53 feels like a complete answer. But the numbers divisible by both, like 15 and 30, were counted twice, so you have to subtract those 6 once.')
+ORDER=['sum27','di5','sum26','sum25','sum24','lr5','sum23','di4','sum22','lr4','sum21','sum20','lr3','sum19','sum18','sum17','sum16','sum15','sum14','di3','di2','di1','lr2','lr1','sum13','sum12','sum11','sum10','sum9','sum8','sum7','sum6','sum5','sum4','sum3','sum2','sum1','trick4','trick3','trick2','trick1']
 POSTS=[ALL[k] for k in ORDER]
