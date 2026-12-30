@@ -284,5 +284,25 @@ add('sum27','numbers-divisible-by-3-or-5','quant','How many numbers from 1 to 10
   S('Use the formula for two sets','Add the two counts and subtract the overlap once.',F('Formula','A or B = A + B - both','n(A ∪ B) = n(A) + n(B) − n(A ∩ B)'),F('Working','33 + 20 - 6 = 47','33 + 20 − 6 = <b>47</b>'))],
  '47 numbers from 1 to 100 are divisible by 3 or 5.','How many numbers from 1 to 60 are divisible by 4 or 6?','20','Multiples of 4: 15. Multiples of 6: 10. Both means multiples of 12: 5. So 15 + 10 − 5 = 20.',
  wrong='53',trap='33 + 20 = 53 feels like a complete answer. But the numbers divisible by both, like 15 and 30, were counted twice, so you have to subtract those 6 once.')
-ORDER=['sum27','di5','sum26','sum25','sum24','lr5','sum23','di4','sum22','lr4','sum21','sum20','lr3','sum19','sum18','sum17','sum16','sum15','sum14','di3','di2','di1','lr2','lr1','sum13','sum12','sum11','sum10','sum9','sum8','sum7','sum6','sum5','sum4','sum3','sum2','sum1','trick4','trick3','trick2','trick1']
+add('sum28','pipe-and-drain-tank','quant','A pipe fills a tank in 6 h, a drain empties it in 12 h: time to fill?','Easy','Pipes and cisterns','A pipe fills a tank in 6 hours. A drain empties the full tank in 12 hours. If both are open, how long does it take to fill the empty tank?','','12 hours',
+ [S('Work out each rate per hour','Pipes and cisterns are time and work: find what part of the tank each one does in one hour.',F('Pipe','Fills 1/6 of the tank per hour','Pipe: '+fr('1','6')+' of the tank per hour'),F('Drain','Empties 1/12 of the tank per hour','Drain: '+fr('1','12')+' of the tank per hour')),
+  S('Subtract the drain','The drain works against the pipe, so its rate is taken away.',F('Working','1/6 - 1/12 = 1/12','Net = '+fr('1','6')+' − '+fr('1','12')+' = '+fr('1','12')+' per hour')),
+  S('Flip the rate to get the time','If 1/12 of the tank fills each hour, the whole tank takes 12 hours.',F('Formula','Time = 1 / net rate','Time = '+fr('1','net rate')+' = <b>12 hours</b>'))],
+ 'With both open, the tank fills in 12 hours.','A pipe fills a tank in 4 hours and a drain empties it in 12 hours. How long to fill the tank with both open?','6 hours','Net rate = 1/4 − 1/12 = 3/12 − 1/12 = 2/12 = 1/6 per hour, so 6 hours.',
+ wrong='6 hours',trap='Taking 12 − 6 feels natural, but times cannot be subtracted. Rates can: the pipe adds 1/6 an hour, the drain takes away 1/12, so only 1/12 of the tank fills each hour.')
+add('lr6','number-series-growing-gaps','lr','2, 6, 12, 20, 30, ?: what comes next?','Easy','Number series','What comes next in the series 2, 6, 12, 20, 30, ?','','42',
+ [S('Write the gaps between terms','Always check the differences first when a series has no obvious pattern.',F('Working','6-2=4, 12-6=6, 20-12=8, 30-20=10','Gaps: 4, 6, 8, 10')),
+  S('Spot the pattern in the gaps','The gaps themselves go up by 2 each time, so the next gap is 12.',F('Rule','Gaps grow by 2','Gaps: 4, 6, 8, 10, <b>12</b>')),
+  S('Add the next gap','Add 12 to the last term.',F('Working','30 + 12 = 42','30 + 12 = <b>42</b>')),
+  S('Shortcut: these are n(n+1)','2 = 1×2, 6 = 2×3, 12 = 3×4, 20 = 4×5, 30 = 5×6. The next is 6×7 = 42.')],
+ 'The next number is 42.','What comes next in 3, 8, 15, 24, 35, ?','48','The gaps are 5, 7, 9, 11, so the next gap is 13 and 35 + 13 = 48. (These are n² − 1 for n = 2, 3, 4...: 7² − 1 = 48.)',
+ wrong='40',trap='The last gap was 10, so it feels like the series keeps adding 10 and gives 40. But the gaps are not constant, they grow by 2 each time, so the next gap is 12.')
+add('sum29','two-bells-lcm','quant','Two bells ring every 12 and 18 min: when together again?','Easy','LCM','Two bells ring together at 9:00. One rings every 12 minutes and the other every 18 minutes. When will they next ring together?','','9:36',
+ [S('Write when each bell rings','List the times in minutes after 9:00.',F('Bell 1','12, 24, 36, ...','Bell 1: 12, 24, <b>36</b>'),F('Bell 2','18, 36, ...','Bell 2: 18, <b>36</b>')),
+  S('Find the first common time','The first time in both lists is 36 minutes. That is the LCM (lowest common multiple) of 12 and 18.',F('Formula','Together again after = LCM of the gaps','Together again after = LCM(12, 18) = <b>36</b> min')),
+  S('Add it to the start time','9:00 plus 36 minutes is 9:36.'),
+  S('Shortcut for the LCM','Split into primes: 12 = 2² × 3 and 18 = 2 × 3². Take the highest power of each: 2² × 3² = 36.')],
+ 'They ring together again at 9:36.','Bells ring every 15 and 20 minutes and ring together at 9:00. When do they next ring together?','10:00','LCM(15, 20) = 60 minutes, so the next time is 10:00.',
+ wrong='9:30',trap='Adding 12 + 18 = 30 feels like it combines the two bells. But they meet when both have rung a whole number of times, which is the LCM, 36 minutes.')
+ORDER=['sum29','lr6','sum28','sum27','di5','sum26','sum25','sum24','lr5','sum23','di4','sum22','lr4','sum21','sum20','lr3','sum19','sum18','sum17','sum16','sum15','sum14','di3','di2','di1','lr2','lr1','sum13','sum12','sum11','sum10','sum9','sum8','sum7','sum6','sum5','sum4','sum3','sum2','sum1','trick4','trick3','trick2','trick1']
 POSTS=[ALL[k] for k in ORDER]
