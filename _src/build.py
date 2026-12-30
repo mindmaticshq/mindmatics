@@ -59,6 +59,7 @@ def write(path,s):
     p=os.path.join(OUT,path);os.makedirs(os.path.dirname(p),exist_ok=True)
     if path.endswith('index.html') and not PREVIEW:
         d=path[:-10];s=s.replace('</head>',f'<link rel="canonical" href="{SITE}/{d}"></head>',1)
+    if path=='index.html': s=s.replace('</head>','<meta name="google-site-verification" content="emuPzWowu7QCtQDu1NwbM6T6Y_sGqR0Lf3QKUPkSZlE" /></head>',1)
     open(p,'w').write(s)
 # ---------- components
 def res_card(r,L,R):
