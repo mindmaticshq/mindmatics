@@ -56,7 +56,10 @@ def shell(title,desc,body,active,depth,og=None,extra_head=''):
 </div><div class="small">© 2026 Mindmatics. Free resources and a new sum every day.</div></div></footer>
 <script src="{R}js/site.js"></script></body></html>'''
 def write(path,s):
-    p=os.path.join(OUT,path);os.makedirs(os.path.dirname(p),exist_ok=True);open(p,'w').write(s)
+    p=os.path.join(OUT,path);os.makedirs(os.path.dirname(p),exist_ok=True)
+    if path.endswith('index.html') and not PREVIEW:
+        d=path[:-10];s=s.replace('</head>',f'<link rel="canonical" href="{SITE}/{d}"></head>',1)
+    open(p,'w').write(s)
 # ---------- components
 def res_card(r,L,R):
     return f'''<a class="card res rv t-{r['t']}" href="{L('resources/')}"><span class="stripe"></span><img src="{R}{r['img']}" alt="{esc(r['name'])} cover" loading="lazy"><div class="rb"><h3>{r['name']}</h3><p>{r['short']}</p><div class="tags"><span class="pill">FREE PDF</span><span class="pill nv">{r['pages']}</span></div><span class="go">Get it free {ARR}</span></div></a>'''
