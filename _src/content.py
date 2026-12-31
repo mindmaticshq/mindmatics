@@ -304,5 +304,29 @@ add('sum29','two-bells-lcm','quant','Two bells ring every 12 and 18 min: when to
   S('Shortcut for the LCM','Split into primes: 12 = 2² × 3 and 18 = 2 × 3². Take the highest power of each: 2² × 3² = 36.')],
  'They ring together again at 9:36.','Bells ring every 15 and 20 minutes and ring together at 9:00. When do they next ring together?','10:00','LCM(15, 20) = 60 minutes, so the next time is 10:00.',
  wrong='9:30',trap='Adding 12 + 18 = 30 feels like it combines the two bells. But they meet when both have rung a whole number of times, which is the LCM, 36 minutes.')
-ORDER=['sum29','lr6','sum28','sum27','di5','sum26','sum25','sum24','lr5','sum23','di4','sum22','lr4','sum21','sum20','lr3','sum19','sum18','sum17','sum16','sum15','sum14','di3','di2','di1','lr2','lr1','sum13','sum12','sum11','sum10','sum9','sum8','sum7','sum6','sum5','sum4','sum3','sum2','sum1','trick4','trick3','trick2','trick1']
+add('trick5','multiply-numbers-near-100','trick','Multiply 97 × 96 in 5 seconds','Trick','Multiplication','What is 97 × 96? Find it in your head.','','9312',
+ [S('Find each gap from 100','Both numbers are just below 100, so see how far each one is from 100.',F('Working','100-97=3, 100-96=4','Gaps: 3 and 4')),
+  S('Subtract crosswise','Take one number minus the other number\'s gap. Either way gives the same answer.',F('Left part','97-4=93','97 − 4 = <b>93</b>')),
+  S('Multiply the gaps','The right part of the answer is the product of the two gaps.',F('Right part','3x4=12','3 × 4 = <b>12</b>')),
+  S('Put them side by side','Write the left part and the right part next to each other.',F('Answer','9312','<b>93</b> | <b>12</b> = 9312')),
+  S('Why it works','Write each number as 100 minus its gap and expand.',F('Proof','(100-3)(100-4)=100x93+3x4','(100 − 3)(100 − 4) = 100 × 93 + 3 × 4 = 9312')),
+  S('Careful with single digits','If the gaps multiply to one digit, give the right part two digits. For 98 × 97 the gaps are 2 and 3, so it is 95 | 06 = 9506.')],
+ '97 × 96 = 9312.','What is 98 × 94?','9212','The gaps are 2 and 6. Crosswise, 98 − 6 = 92. The gaps multiply to 2 × 6 = 12. Side by side: 9212.',traph='Why it is fast',trap='Most people multiply the long way and slip somewhere on the carries. When both numbers are near 100, the trick is one subtraction and one small multiplication.')
+add('di6','which-pass-rate-is-higher','di','21 of 45 vs 18 of 36: which pass rate is higher?','Easy','Ratios','School 1: 21 of 45 students passed. School 2: 18 of 36 passed. Which school has the higher pass rate?','','School 2',
+ [S('Do not compare the counts','More students passed in School 1 (21 against 18), but the schools are different sizes. A pass rate is passed out of total, not just passed.'),
+  S('Compare each one to half','Pick an easy benchmark and see which side each school falls on.',F('Working','45/2=22.5, 36/2=18','School 1: half of 45 = 22.5, and 21 is below it','School 2: half of 36 = 18, and 18 is exactly half')),
+  S('Read off the answer','School 1 is below half and School 2 is at half, so School 2 has the higher rate.'),
+  S('Check by dividing (optional)','The shortcut agrees with the long way.',F('Check','21/45=46.7%, 18/36=50%','21 ÷ 45 ≈ <b>46.7%</b>','18 ÷ 36 = <b>50%</b>')),
+  S('The benchmark idea','Use an easy fraction such as 1/2, 1/3 or 1/4. If the two ratios fall on different sides of it, you are done without dividing.')],
+ 'School 2 has the higher pass rate.','School 1: 32 of 80 passed. School 2: 26 of 50 passed. Which pass rate is higher?','School 2','Half of 80 is 40, and 32 is below it (40%). Half of 50 is 25, and 26 is above it (52%). So School 2 is higher.',
+ wrong='School 1',trap='More students passed in School 1, so it feels like the better result. But a count is not a rate: School 1 also had more students to start with.')
+add('lr7','opposite-letter-trick','lr','Opposite letter of K in the alphabet','Easy','Alphabet and coding','What is the opposite letter of K, meaning as far from the end of the alphabet as K is from the start?','','P',
+ [S('Fold the alphabet in half','Put A to M on top and Z to N underneath. Letters in the same column are opposites: A and Z, B and Y, K and P.'),
+  S('Use the 27 rule','A is 1st and Z is 26th. B is 2nd and Y is 25th. The two positions of opposite letters always add up to 27.',F('Rule','position + opposite position = 27','Opposite position = 27 − position')),
+  S('Apply it to K','K is the 11th letter.',F('Working','27-11=16','27 − 11 = <b>16</b>')),
+  S('Read the 16th letter','Counting A B C D E F G H I J K L M N O P, the 16th letter is P. So K and P are opposites.'),
+  S('Use it for mirror codes','In a code where every letter becomes its opposite, CAT turns into XZG.',F('Check','27-3=24, 27-1=26, 27-20=7','C (3) → X (24), A (1) → Z (26), T (20) → G (7)'))],
+ 'The opposite letter of K is P.','What is the opposite letter of D?','W','D is the 4th letter, and 27 − 4 = 23. The 23rd letter is W.',traph='Why it is fast',trap='Counting backwards from Z one letter at a time is slow and easy to slip on. The 27 rule gives the answer in one subtraction.')
+
+ORDER=['lr7','di6','trick5','sum29','lr6','sum28','sum27','di5','sum26','sum25','sum24','lr5','sum23','di4','sum22','lr4','sum21','sum20','lr3','sum19','sum18','sum17','sum16','sum15','sum14','di3','di2','di1','lr2','lr1','sum13','sum12','sum11','sum10','sum9','sum8','sum7','sum6','sum5','sum4','sum3','sum2','sum1','trick4','trick3','trick2','trick1']
 POSTS=[ALL[k] for k in ORDER]
