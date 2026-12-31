@@ -1,4 +1,4 @@
-TOPICS={'quant':{'label':'Quant','res':'quant'},'di':{'label':'Data Interpretation','res':'di'},'lr':{'label':'Logical Reasoning','res':'lr'},'trick':{'label':'Maths Trick','res':'quant'}}
+TOPICS={'quant':{'label':'Quant','res':'quant'},'di':{'label':'Data Interpretation','res':'di'},'lr':{'label':'Logical Reasoning','res':'lr'},'trick':{'label':'Maths Trick','res':'trick'}}
 RES=[
 {'t':'quant','name':'Quant Formula Sheet','img':'cover.png','url':'https://quant-formula-sheet.vercel.app','pages':'10 pages','kw':'FORMULA','kwv':'Quant',
  'short':'26 topics with tricks and worked examples for CAT, SNAP, XAT, GMAT, MAT and aptitude exams.',
@@ -9,6 +9,9 @@ RES=[
 {'t':'lr','name':'Logical Reasoning Starter','img':'lr-cover.png','url':'https://lr-starter-pack.vercel.app','pages':'34 pages','kw':'LR','kwv':'Logical Reasoning',
  'short':'The draw-it method, every puzzle type, a speed drill and 10 practice sets with solutions.',
  'inside':['The draw-it method for any puzzle','Seating, ranking, scheduling, grouping, tournaments and truth-tellers','A speed drill','10 CAT-style practice sets, every answer solver-checked']},
+{'t':'trick','name':'Speed Maths Tricks','img':'tricks-cover.png','url':'https://speed-maths-tricks.vercel.app','pages':'38 pages','kw':'TRICKS','kwv':'Maths Tricks',
+ 'short':'About 40 checked calculation shortcuts, 5 speed drills and 5 practice sets with full solutions.',
+ 'inside':['Multiplication, squares, roots and cubes in your head','Percentage, fraction and comparison shortcuts','Divisibility rules and a 5-second answer check','5 speed drills and 5 practice sets with full solutions']},
 ]
 def F(label,copy,*lines): return {'label':label,'copy':copy,'lines':list(lines)}
 def S(t,body,*fs): return {'t':t,'body':'<p>'+body+'</p>','f':list(fs)}

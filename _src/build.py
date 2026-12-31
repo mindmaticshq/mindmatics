@@ -75,14 +75,14 @@ def chips(posts,target):
 # ---------- pages
 def home():
     R,L=make(0)
-    covers=''.join(f'<img src="{r["img"]}" alt="">' for r in RES)
+    covers=''.join(f'<img src="{r["img"]}" alt="">' for r in RES[:3])
     body=f'''<div class="wrap"><section class="hero"><div><div class="eyebrow rv">Free for CAT · SNAP · XAT · GMAT · MAT</div>
 <h1 class="rv" style="margin-top:14px">One maths sum <em>at a time.</em></h1>
 <p class="lead rv">Free formula sheets and starter packs for aptitude exams, plus a new sum every day. Watch it solved in 40 seconds, or read every step.</p>
 <div class="cta rv"><a class="btn" href="{L('resources/')}">Free resources {ARR}</a><a class="btn ghost" href="{L('solved/')}">Watch Solved {ARR}</a></div>
 <div class="exams rv"><span>Quant</span><span>Data Interpretation</span><span>Logical Reasoning</span></div></div>
 <div class="fan rv">{covers}</div></section>
-<section class="sec" id="resources"><div class="sec-h rv"><div><div class="eyebrow">Start here</div><h2 style="margin-top:8px">Free resources</h2><p>Three PDFs, free to download. No sign-up.</p></div><a class="link" href="{L('resources/')}">See all {ARR}</a></div>
+<section class="sec" id="resources"><div class="sec-h rv"><div><div class="eyebrow">Start here</div><h2 style="margin-top:8px">Free resources</h2><p>Four PDFs, free to download. No sign-up.</p></div><a class="link" href="{L('resources/')}">See all {ARR}</a></div>
 <div class="grid g3">{''.join(res_card(r,L,R) for r in RES)}</div></section>
 <section class="sec" id="solved"><div class="sec-h rv"><div><div class="eyebrow">Solved</div><h2 style="margin-top:8px">Latest sums, solved step by step</h2><p>{len(POSTS)} videos and counting. Every video comes with the full written solution, formulas and the trap to avoid.</p></div><a class="link" href="{L('solved/')}">All solved {ARR}</a></div>
 <div class="grid g3 sg" id="hg">{''.join(post_card(p,L,R) for p in POSTS[:6])}</div></section>
@@ -94,9 +94,9 @@ def resources():
     for r in RES:
         rows+=f'''<article class="rrow rv t-{r['t']}"><img class="cv" src="{R}{r['img']}" alt="{esc(r['name'])} cover" data-prev data-img="{R}{r['img']}" data-name="{esc(r['name'])}" data-href="{r['url']}"><div><span class="pill">FREE PDF · {r['pages']}</span><h2 style="margin-top:12px">{r['name']}</h2><p style="margin:8px 0 0;color:#3b4678">{r['short']}</p><ul>{''.join(f'<li>{x}</li>' for x in r['inside'])}</ul><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn ac" href="{r['url']}" target="_blank" rel="noopener">Get it free {ARR}</a><a class="btn" style="--bgc:transparent;--fg:var(--navy);border-color:rgba(31,42,91,.3)" href="#" data-prev data-img="{R}{r['img']}" data-name="{esc(r['name'])}" data-href="{r['url']}">Preview</a></div></div></article>'''
     body=f'''<div class="wrap"><div class="ph"><div class="eyebrow">Resources</div><h1>Free PDFs for aptitude exams</h1><p>Made to be used, not just saved. Download, print, or keep on your phone.</p></div><div style="margin-top:30px">{rows}</div>
-<div class="card rv dashed" style="padding:22px;--ac:#8f7bd8;background:transparent;box-shadow:none"><b>More coming soon</b><p style="margin:6px 0 0;font-size:14.5px">Speed Maths Tricks and a 30-day study plan are next. Follow @the.mindmatics to hear first.</p></div></div>
+<div class="card rv dashed" style="padding:22px;--ac:#8f7bd8;background:transparent;box-shadow:none"><b>More coming soon</b><p style="margin:6px 0 0;font-size:14.5px">A 30-day study plan is next. Follow @the.mindmatics to hear first.</p></div></div>
 <div class="lb" role="dialog" aria-modal="true" aria-label="Preview"><div class="box"><img src="" alt=""><div class="nm" style="font-weight:800;margin-bottom:14px"></div><a class="btn ac" href="#" target="_blank" rel="noopener">Get it free {ARR}</a><button class="x">Close</button></div></div>'''
-    write('resources/index.html',shell('Free resources · Mindmatics','Free Quant Formula Sheet, Data Interpretation Starter and Logical Reasoning Starter PDFs for CAT, SNAP, XAT, GMAT and MAT.',body,'res',1))
+    write('resources/index.html',shell('Free resources · Mindmatics','Free Quant Formula Sheet, Data Interpretation Starter, Logical Reasoning Starter and Speed Maths Tricks PDFs for CAT, SNAP, XAT, GMAT and MAT.',body,'res',1))
 def chipset(g,pairs,cls=''):
     return f'<div class="chips{cls}" data-g="{g}" role="group">'+''.join(f'<button type="button" class="chip{" on" if k=="all" else ""}" data-g="{g}" data-k="{k}">{n}</button>' for k,n in pairs)+'</div>'
 MAG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>'
