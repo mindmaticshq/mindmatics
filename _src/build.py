@@ -43,7 +43,7 @@ def shell(title,desc,body,active,depth,og=None,extra_head=''):
 <link rel="icon" href="{R}logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{R}css/site.css?v=3">{NAVJS}{extra_head}</head><body>
+<link rel="stylesheet" href="{R}css/site.css?v=4">{NAVJS}{extra_head}</head><body>
 <header class="hd"><div class="wrap in"><a class="brand" href="{L()}" data-o="0"><span class="bd">{I['mark']}</span>Mindmatics</a>
 <nav class="dn" aria-label="Main">{dn}<span class="sw"></span></nav>
 <button class="bg" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button></div>

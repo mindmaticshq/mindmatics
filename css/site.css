@@ -373,3 +373,11 @@ html[data-nav=back]::view-transition-new(root){animation-name:vtback}
 .menu .soc a{display:inline-grid;place-items:center;justify-content:center;width:46px;height:46px;padding:0;font-size:inherit;border-bottom:0}
 .by{color:inherit;text-decoration:underline;text-underline-offset:3px}.by:hover{color:#fff}
 .prose .by{color:var(--navy);font-weight:600}
+/* header stays put while the page underneath slides */
+@media(prefers-reduced-motion:no-preference){
+header.hd{view-transition-name:hd}
+::view-transition-group(hd){animation:none}
+::view-transition-old(hd){display:none}
+::view-transition-new(hd){animation:none}
+:root:active-view-transition header.hd{background:#faf3e0}
+}
