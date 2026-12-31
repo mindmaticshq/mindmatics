@@ -36,8 +36,10 @@ const lb=$('.lb');if(lb){const img=$('img',lb),go=$('a.btn',lb),nm=$('.nm',lb);c
 const set=o=>{d.classList.toggle('open',o);d.setAttribute('aria-hidden',!o);t.setAttribute('aria-expanded',o);document.body.classList.toggle('vopen',o);if(!o&&v)v.pause()};
 t.addEventListener('click',()=>set(true));d.querySelector('.vscrim').addEventListener('click',()=>set(false));d.querySelector('.vx').addEventListener('click',()=>set(false));
 addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})})();
-// previous link: slide the other way
-document.querySelectorAll('a[rel=prev]').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;try{sessionStorage.setItem('mmdir','back')}catch(_){}}));
+// slide direction: Previous and menu items to the left of the current page go back, the rest go forward
+(()=>{const cur=(()=>{const a=document.querySelector('nav.dn a.on');return a?+a.dataset.o:0})();
+document.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;const a=e.target.closest('a[rel=prev],a[data-o]');if(!a)return;
+ const back=a.rel==='prev'||(a.dataset.o!==undefined&&+a.dataset.o<cur);try{sessionStorage.setItem('mmdir',(back?'back':'fwd')+'|'+Date.now())}catch(_){}})})();
 // search + filters on Solved
 (()=>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];

@@ -30,12 +30,12 @@ def make(depth):
         if p.endswith('/') : return R+p+('index.html' if PREVIEW else '')
         return R+p
     return R,L
-NAVJS='''<script>addEventListener("pagereveal",function(e){if(!e.viewTransition)return;var d="fwd";try{var n=navigation.activation;if(n&&n.navigationType==="traverse"&&n.from&&n.entry.index<n.from.index)d="back";if(sessionStorage.getItem("mmdir")==="back")d="back";sessionStorage.removeItem("mmdir")}catch(x){}document.documentElement.dataset.nav=d})</script>'''
+NAVJS='''<script>addEventListener("pagereveal",function(e){if(!e.viewTransition)return;var d="fwd";try{var n=navigation.activation;if(n&&n.navigationType==="traverse"&&n.from&&n.entry.index<n.from.index)d="back";var m=(sessionStorage.getItem("mmdir")||"").split("|");if(m[0]&&Date.now()-+m[1]<4000)d=m[0];sessionStorage.removeItem("mmdir")}catch(x){}document.documentElement.dataset.nav=d})</script>'''
 NAV=[('Home','',''),('Resources','resources/','res'),('Solved','solved/','solved'),('About','about/','about')]
 def shell(title,desc,body,active,depth,og=None,extra_head=''):
     R,L=make(depth)
-    dn=''.join(f'<a href="{L(p)}"{" class=on" if k==active else ""}>{n}</a>' for n,p,k in NAV)
-    mn=''.join(f'<a href="{L(p)}" style="--i:{i}"{" class=on" if k==active else ""}>{n}<span class="arr" style="color:var(--sand)">{I["arr"]}{I["arr"]}</span></a>' for i,(n,p,k) in enumerate(NAV))
+    dn=''.join(f'<a href="{L(p)}" data-o="{i}"{" class=on" if k==active else ""}>{n}</a>' for i,(n,p,k) in enumerate(NAV))
+    mn=''.join(f'<a href="{L(p)}" data-o="{i}" style="--i:{i}"{" class=on" if k==active else ""}>{n}<span class="arr" style="color:var(--sand)">{I["arr"]}{I["arr"]}</span></a>' for i,(n,p,k) in enumerate(NAV))
     ogi=SITE+'/'+(og or 'cover.png')
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="claude:search" content="A multi-page website for Mindmatics, a maths and aptitude exam prep brand. It has free PDF resources, solved sums with a video and a full written solution, and an about page. Dark navy design with sand cards and a coloured accent per topic. Also called a study site or a maths learning website."><meta name="description" content="{esc(desc)}">
@@ -43,19 +43,19 @@ def shell(title,desc,body,active,depth,og=None,extra_head=''):
 <link rel="icon" href="{R}logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{R}css/site.css?v=2">{NAVJS}{extra_head}</head><body>
-<header class="hd"><div class="wrap in"><a class="brand" href="{L()}"><span class="bd">{I['mark']}</span>Mindmatics</a>
+<link rel="stylesheet" href="{R}css/site.css?v=3">{NAVJS}{extra_head}</head><body>
+<header class="hd"><div class="wrap in"><a class="brand" href="{L()}" data-o="0"><span class="bd">{I['mark']}</span>Mindmatics</a>
 <nav class="dn" aria-label="Main">{dn}<span class="sw"></span></nav>
 <button class="bg" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button></div>
 <div class="menu" id="menu">{mn}<div class="soc"><a href="{IG}" aria-label="Instagram" target="_blank" rel="noopener">{I['ig']}</a><a href="{YT}" aria-label="YouTube" target="_blank" rel="noopener">{I['yt']}</a></div></div></header>
 <main>{body}</main>
 <footer class="ft"><div class="wrap"><div class="cols">
-<div><a class="brand" href="{L()}"><span class="bd">{I['mark']}</span>Mindmatics</a><p style="color:#e8dcc0;font-size:14.5px;margin:14px 0 0;max-width:290px">One maths sum at a time, for CAT, SNAP, XAT, GMAT, MAT and aptitude exams.</p></div>
-<div><h4>Pages</h4>{''.join(f'<a class="l" href="{L(p)}">{n}</a>' for n,p,k in NAV)}</div>
+<div><a class="brand" href="{L()}" data-o="0"><span class="bd">{I['mark']}</span>Mindmatics</a><p style="color:#e8dcc0;font-size:14.5px;margin:14px 0 0;max-width:290px">One maths sum at a time, for CAT, SNAP, XAT, GMAT, MAT and aptitude exams.</p></div>
+<div><h4>Pages</h4>{''.join(f'<a class="l" href="{L(p)}" data-o="{i}">{n}</a>' for i,(n,p,k) in enumerate(NAV))}</div>
 <div><h4>Follow</h4><a class="l" href="{IG}" target="_blank" rel="noopener">Instagram · @the.mindmatics</a><a class="l" href="{YT}" target="_blank" rel="noopener">YouTube · @the.mindmatics</a></div>
 <div><h4>Contact</h4><a class="l" href="mailto:{EMAIL}">{EMAIL}</a><div class="soc" style="margin-top:12px"><a href="{IG}" aria-label="Instagram" target="_blank" rel="noopener">{I['ig']}</a><a href="{YT}" aria-label="YouTube" target="_blank" rel="noopener">{I['yt']}</a><a href="mailto:{EMAIL}" aria-label="Email">{I['mail']}</a></div></div>
-</div><div class="small">© 2026 Mindmatics. Free resources and a new sum every day.</div></div></footer>
-<script src="{R}js/site.js?v=2"></script></body></html>'''
+</div><div class="small">© 2026 Mindmatics. Free resources and a new sum every day. Made by <a href="https://madeehaanwar.vercel.app" target="_blank" rel="noopener" class="by">Madeeha Anwar</a>.</div></div></footer>
+<script src="{R}js/site.js?v=3"></script></body></html>'''
 def write(path,s):
     p=os.path.join(OUT,path);os.makedirs(os.path.dirname(p),exist_ok=True)
     if path.endswith('index.html') and not PREVIEW:
@@ -148,7 +148,7 @@ def re_text(s): return re.sub('<[^>]+>','',s)
 def about():
     R,L=make(1)
     body=f'''<div class="wrap"><div class="ph"><div class="eyebrow">About</div><h1>Maths made quick and clear</h1></div>
-<div class="prose rv" style="margin-top:20px"><p>Mindmatics is built by a CAT and SNAP aspirant with an MBA (Marketing) from Symbiosis School for Online and Digital Learning. The idea is simple: one maths sum at a time, explained in under a minute, and written out in full so you can study it your way.</p><p>Every sum on Instagram and YouTube has a page here with the video, the written solution, the formulas in boxes and the common trap to avoid. The PDFs are free, with no sign-up.</p></div>
+<div class="prose rv" style="margin-top:20px"><p>Mindmatics is built by <a href="https://madeehaanwar.vercel.app" target="_blank" rel="noopener" class="by">Madeeha Anwar</a>, a CAT and SNAP aspirant with an MBA (Marketing) from Symbiosis School for Online and Digital Learning. The idea is simple: one maths sum at a time, explained in under a minute, and written out in full so you can study it your way.</p><p>Every sum on Instagram and YouTube has a page here with the video, the written solution, the formulas in boxes and the common trap to avoid. The PDFs are free, with no sign-up.</p></div>
 <div class="steps3"><div class="rv"><b>1. Watch</b><span>A 40-second video shows the trap and the shortcut.</span></div><div class="rv"><b>2. Read</b><span>The written solution has every step, so nothing is skipped.</span></div><div class="rv"><b>3. Practise</b><span>A "now you try" question and a free PDF for more.</span></div></div>
 <div class="strip rv"><div><h2>Say hello</h2><p>Questions, requests for a topic, or a mistake to point out? Write to <a href="mailto:{EMAIL}" style="color:var(--sand)">{EMAIL}</a>.</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="{IG}" target="_blank" rel="noopener">Instagram</a><a class="btn ghost" href="{YT}" target="_blank" rel="noopener">YouTube</a></div></div></div>'''
     write('about/index.html',shell('About · Mindmatics','About Mindmatics: one maths sum at a time for CAT, SNAP, XAT, GMAT and MAT aspirants.',body,'about',1))

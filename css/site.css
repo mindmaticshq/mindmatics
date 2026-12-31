@@ -368,3 +368,8 @@ html[data-nav=back]::view-transition-old(root){animation-name:vtout;z-index:2}
 html[data-nav=back]::view-transition-new(root){animation-name:vtback}
 @keyframes vtin{from{transform:translateX(100%)}}@keyframes vtunder{to{transform:translateX(-30%);filter:brightness(.7)}}
 @keyframes vtout{to{transform:translateX(100%)}}@keyframes vtback{from{transform:translateX(-30%);filter:brightness(.7)}}
+
+/* menu social icons: undo the menu-link styles */
+.menu .soc a{display:inline-grid;place-items:center;justify-content:center;width:46px;height:46px;padding:0;font-size:inherit;border-bottom:0}
+.by{color:inherit;text-decoration:underline;text-underline-offset:3px}.by:hover{color:#fff}
+.prose .by{color:var(--navy);font-weight:600}
