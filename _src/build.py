@@ -30,6 +30,7 @@ def make(depth):
         if p.endswith('/') : return R+p+('index.html' if PREVIEW else '')
         return R+p
     return R,L
+NAVJS='''<script>addEventListener("pagereveal",function(e){if(!e.viewTransition)return;var d="fwd";try{var n=navigation.activation;if(n&&n.navigationType==="traverse"&&n.from&&n.entry.index<n.from.index)d="back";if(sessionStorage.getItem("mmdir")==="back")d="back";sessionStorage.removeItem("mmdir")}catch(x){}document.documentElement.dataset.nav=d})</script>'''
 NAV=[('Home','',''),('Resources','resources/','res'),('Solved','solved/','solved'),('About','about/','about')]
 def shell(title,desc,body,active,depth,og=None,extra_head=''):
     R,L=make(depth)
@@ -42,7 +43,7 @@ def shell(title,desc,body,active,depth,og=None,extra_head=''):
 <link rel="icon" href="{R}logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{R}css/site.css">{extra_head}</head><body>
+<link rel="stylesheet" href="{R}css/site.css?v=2">{NAVJS}{extra_head}</head><body>
 <header class="hd"><div class="wrap in"><a class="brand" href="{L()}"><span class="bd">{I['mark']}</span>Mindmatics</a>
 <nav class="dn" aria-label="Main">{dn}<span class="sw"></span></nav>
 <button class="bg" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button></div>
@@ -54,7 +55,7 @@ def shell(title,desc,body,active,depth,og=None,extra_head=''):
 <div><h4>Follow</h4><a class="l" href="{IG}" target="_blank" rel="noopener">Instagram · @the.mindmatics</a><a class="l" href="{YT}" target="_blank" rel="noopener">YouTube · @the.mindmatics</a></div>
 <div><h4>Contact</h4><a class="l" href="mailto:{EMAIL}">{EMAIL}</a><div class="soc" style="margin-top:12px"><a href="{IG}" aria-label="Instagram" target="_blank" rel="noopener">{I['ig']}</a><a href="{YT}" aria-label="YouTube" target="_blank" rel="noopener">{I['yt']}</a><a href="mailto:{EMAIL}" aria-label="Email">{I['mail']}</a></div></div>
 </div><div class="small">© 2026 Mindmatics. Free resources and a new sum every day.</div></div></footer>
-<script src="{R}js/site.js"></script></body></html>'''
+<script src="{R}js/site.js?v=2"></script></body></html>'''
 def write(path,s):
     p=os.path.join(OUT,path);os.makedirs(os.path.dirname(p),exist_ok=True)
     if path.endswith('index.html') and not PREVIEW:
@@ -66,7 +67,7 @@ def res_card(r,L,R):
     return f'''<a class="card res rv t-{r['t']}" href="{L('resources/')}"><span class="stripe"></span><img src="{R}{r['img']}" alt="{esc(r['name'])} cover" loading="lazy"><div class="rb"><h3>{r['name']}</h3><p>{r['short']}</p><div class="tags"><span class="pill">FREE PDF</span><span class="pill nv">{r['pages']}</span></div><span class="go">Get it free {ARR}</span></div></a>'''
 def post_card(p,L,R):
     t=TOPICS[p['t']]
-    return f'''<a class="card sc rv t-{p['t']}" data-t="{p['t']}" href="{L('solved/'+p['slug']+'/')}"><div class="th"><img src="{R}posters/{p['slug']}.jpg" alt="{esc(p['title'])}" loading="lazy"><span class="play">{I['play']}</span></div><div class="bd2"><span class="pill" style="margin-bottom:10px">{t['label']}</span><h3>{p['title']}</h3><div class="meta"><span>{p['level']} · {p['topic']}</span><span>{p['read']} min read</span></div></div></a>'''
+    return f'''<a class="card sc rv t-{p['t']}" data-t="{p['t']}" data-l="{p['level']}" data-x="{esc(re.sub('<[^>]+>','',p['title'])+' '+t['label']+' '+p['topic']+' '+p['level']+' '+p['slug'].replace('-',' '))}" href="{L('solved/'+p['slug']+'/')}"><div class="th"><img src="{R}posters/{p['slug']}.jpg" alt="{esc(p['title'])}" loading="lazy"><span class="play">{I['play']}</span></div><div class="bd2"><span class="pill" style="margin-bottom:10px">{t['label']}</span><h3>{p['title']}</h3><div class="meta"><span>{p['level']} · {p['topic']}</span><span>{p['read']} min read</span></div></div></a>'''
 def chips(posts,target):
     present={p['t'] for p in posts};ks=[k for k in ['quant','di','lr','trick'] if k in present]
     c='<button class="chip on" data-k="all">All</button>'+''.join(f'<button class="chip" data-k="{k}">{TOPICS[k]["label"]}</button>' for k in ks)
@@ -96,10 +97,22 @@ def resources():
 <div class="card rv dashed" style="padding:22px;--ac:#8f7bd8;background:transparent;box-shadow:none"><b>More coming soon</b><p style="margin:6px 0 0;font-size:14.5px">Speed Maths Tricks and a 30-day study plan are next. Follow @the.mindmatics to hear first.</p></div></div>
 <div class="lb" role="dialog" aria-modal="true" aria-label="Preview"><div class="box"><img src="" alt=""><div class="nm" style="font-weight:800;margin-bottom:14px"></div><a class="btn ac" href="#" target="_blank" rel="noopener">Get it free {ARR}</a><button class="x">Close</button></div></div>'''
     write('resources/index.html',shell('Free resources · Mindmatics','Free Quant Formula Sheet, Data Interpretation Starter and Logical Reasoning Starter PDFs for CAT, SNAP, XAT, GMAT and MAT.',body,'res',1))
+def chipset(g,pairs,cls=''):
+    return f'<div class="chips{cls}" data-g="{g}" role="group">'+''.join(f'<button type="button" class="chip{" on" if k=="all" else ""}" data-g="{g}" data-k="{k}">{n}</button>' for k,n in pairs)+'</div>'
+MAG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>'
 def solved_list():
     R,L=make(1)
+    present={p['t'] for p in POSTS}
+    tp=[('all','All')]+[(k,TOPICS[k]['label']) for k in ['quant','di','lr','trick'] if k in present]
+    lv=[('all','All')]+[(k,k) for k in ['Easy','Medium','Hard'] if any(p['level']==k for p in POSTS)]
+    n=len(POSTS)
     body=f'''<div class="wrap"><div class="ph"><div class="eyebrow">Solved</div><h1>Every sum, solved step by step</h1><p>Read the full written solution, with formulas and the trap to avoid. A short video is there if you want one.</p></div>
-<div style="margin-top:28px" class="rv">{chips(POSTS,'#sg')}</div><div class="grid g3 sg" id="sg">{''.join(post_card(p,L,R) for p in POSTS)}</div><p class="empty" hidden style="color:var(--soft)">Nothing here yet.</p></div>'''
+<div class="sbar rv" id="sbar"><label class="sfield">{MAG}<input id="q" type="search" placeholder="Search {n} sums: clocks, averages, series\u2026" aria-label="Search solved sums" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><kbd class="sk" aria-hidden="true">/</kbd><button type="button" class="sx" aria-label="Clear search" hidden>&times;</button></label><button type="button" class="fbtn" aria-haspopup="dialog">Filters<span class="fb" hidden></span></button></div>
+<div class="frow rv">{chipset('t',tp)}<div class="lvl"><span class="lbl">Level</span>{chipset('l',lv)}</div></div>
+<div class="cline"><span class="cnt"><span class="odo">{n}</span> <span class="cw">sums</span></span><span class="sr" role="status" aria-live="polite"></span></div>
+<div class="grid g3 sg" id="sg">{''.join(post_card(p,L,R) for p in POSTS)}</div><p class="empty" hidden><span class="et">Nothing here yet.</span> <button type="button" class="clr">Clear</button></p></div>
+<dialog class="fsheet" id="fs" aria-label="Filters"><div class="fh"><b>Filters</b><button type="button" class="fx" aria-label="Close">&times;</button></div><div class="fl">Topic</div>{chipset('t',tp)}<div class="fl">Level</div>{chipset('l',lv)}<button type="button" class="btn ok">Show <span class="fn">{n}</span> sums</button></dialog>
+<button type="button" class="spill" aria-label="Back to search" tabindex="-1">{MAG}<span class="pt"></span></button>'''
     write('solved/index.html',shell('Solved · Mindmatics','Maths, data interpretation and logical reasoning sums solved step by step, with video, formulas and the common trap.',body,'solved',1))
 def solved_page(i,p):
     R,L=make(2)
@@ -111,8 +124,8 @@ def solved_page(i,p):
         steps+=f'''<div class="step{o}"><button aria-expanded="{'true' if n==0 else 'false'}"><span class="n">{n+1}</span><span class="t">{s['t']}</span><span class="pl"></span></button><div class="reveal{o}"><div><div class="body">{s['body']}{fb}</div></div></div></div>'''
     prev=POSTS[i-1] if i>0 else None;nxt=POSTS[i+1] if i<len(POSTS)-1 else None
     pn=''
-    if prev: pn+=f'<a href="{L("solved/"+prev["slug"]+"/")}"><small>← Previous</small><b>{prev["title"]}</b></a>'
-    if nxt: pn+=f'<a href="{L("solved/"+nxt["slug"]+"/")}" style="text-align:right"><small>Next →</small><b>{nxt["title"]}</b></a>'
+    if prev: pn+=f'<a rel="prev" href="{L("solved/"+prev["slug"]+"/")}"><small>← Previous</small><b>{prev["title"]}</b></a>'
+    if nxt: pn+=f'<a rel="next" href="{L("solved/"+nxt["slug"]+"/")}" style="text-align:right"><small>Next →</small><b>{nxt["title"]}</b></a>'
     body=f'''<div class="wrap"><div class="crumb"><a href="{L()}">Home</a>›<a href="{L('solved/')}">Solved</a>›<span>{t['label']}</span></div>
 <article class="sp t-{p['t']}"><div class="head"><div class="tagrow"><span class="pill">{t['label']}</span><span class="pill nv">{p['level']}</span><span class="pill line" style="color:var(--sand)">{p['topic']}</span><span class="pill line" style="color:var(--sand)">{p['read']} min read</span></div><h1>{p['title']}</h1></div>
 <button class="vtab" aria-controls="vd" aria-expanded="false"><span class="vi">{I['play']}</span><span class="vt">Watch video</span></button>
