@@ -381,3 +381,5 @@ header.hd{view-transition-name:hd}
 ::view-transition-new(hd){animation:none}
 :root:active-view-transition header.hd{background:#faf3e0}
 }
+
+.rrow{scroll-margin-top:92px}#formula{display:block;position:relative;top:-92px}

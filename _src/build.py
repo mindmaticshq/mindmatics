@@ -43,7 +43,7 @@ def shell(title,desc,body,active,depth,og=None,extra_head=''):
 <link rel="icon" href="{R}logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{R}css/site.css?v=4">{NAVJS}{extra_head}</head><body>
+<link rel="stylesheet" href="{R}css/site.css?v=5">{NAVJS}{extra_head}</head><body>
 <header class="hd"><div class="wrap in"><a class="brand" href="{L()}" data-o="0"><span class="bd">{I['mark']}</span>Mindmatics</a>
 <nav class="dn" aria-label="Main">{dn}<span class="sw"></span></nav>
 <button class="bg" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button></div>
@@ -92,7 +92,8 @@ def resources():
     R,L=make(1)
     rows=''
     for r in RES:
-        rows+=f'''<article class="rrow rv t-{r['t']}"><img class="cv" src="{R}{r['img']}" alt="{esc(r['name'])} cover" data-prev data-img="{R}{r['img']}" data-name="{esc(r['name'])}" data-href="{r['url']}"><div><span class="pill">FREE PDF · {r['pages']}</span><h2 style="margin-top:12px">{r['name']}</h2><p style="margin:8px 0 0;color:#3b4678">{r['short']}</p><ul>{''.join(f'<li>{x}</li>' for x in r['inside'])}</ul><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn ac" href="{r['url']}" target="_blank" rel="noopener">Get it free {ARR}</a><a class="btn" style="--bgc:transparent;--fg:var(--navy);border-color:rgba(31,42,91,.3)" href="#" data-prev data-img="{R}{r['img']}" data-name="{esc(r['name'])}" data-href="{r['url']}">Preview</a></div></div></article>'''
+        aid={'trick':'tricks'}.get(r['t'],r['t']);al='<span id="formula"></span>' if r['t']=='quant' else ''
+        rows+=f'''{al}<article id="{aid}" class="rrow rv t-{r['t']}"><img class="cv" src="{R}{r['img']}" alt="{esc(r['name'])} cover" data-prev data-img="{R}{r['img']}" data-name="{esc(r['name'])}" data-href="{r['url']}"><div><span class="pill">FREE PDF · {r['pages']}</span><h2 style="margin-top:12px">{r['name']}</h2><p style="margin:8px 0 0;color:#3b4678">{r['short']}</p><ul>{''.join(f'<li>{x}</li>' for x in r['inside'])}</ul><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn ac" href="{r['url']}" target="_blank" rel="noopener">Get it free {ARR}</a><a class="btn" style="--bgc:transparent;--fg:var(--navy);border-color:rgba(31,42,91,.3)" href="#" data-prev data-img="{R}{r['img']}" data-name="{esc(r['name'])}" data-href="{r['url']}">Preview</a></div></div></article>'''
     body=f'''<div class="wrap"><div class="ph"><div class="eyebrow">Resources</div><h1>Free PDFs for aptitude exams</h1><p>Made to be used, not just saved. Download, print, or keep on your phone.</p></div><div style="margin-top:30px">{rows}</div>
 <div class="card rv dashed" style="padding:22px;--ac:#8f7bd8;background:transparent;box-shadow:none"><b>More coming soon</b><p style="margin:6px 0 0;font-size:14.5px">A 30-day study plan is next. Follow @the.mindmatics to hear first.</p></div></div>
 <div class="lb" role="dialog" aria-modal="true" aria-label="Preview"><div class="box"><img src="" alt=""><div class="nm" style="font-weight:800;margin-bottom:14px"></div><a class="btn ac" href="#" target="_blank" rel="noopener">Get it free {ARR}</a><button class="x">Close</button></div></div>'''
